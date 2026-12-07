@@ -1,0 +1,24 @@
+% Code listing PDF (class-planner skill): pdflatex -jobname=<Script> "\def\script{<Script>.m}\input{code_listing.tex}"
+% For Python set language=Python below. Add characters to `literate` if the build complains.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.85]{beramono}
+\usepackage{lmodern}
+\usepackage{xcolor,listings,textcomp}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{cmt}{HTML}{2E7D32}
+\definecolor{str}{HTML}{8E24AA}
+\lstset{language=Matlab, basicstyle=\ttfamily\footnotesize, keywordstyle=\color{navy}\bfseries,
+  commentstyle=\color{cmt}, stringstyle=\color{str}, numbers=left, numberstyle=\tiny\color{gray},
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true, upquote=true,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space}, showstringspaces=false,
+  extendedchars=true, inputencoding=utf8,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ñ}{{\~n}}1 {¿}{{?`}}1 {§}{{\S}}1
+           {·}{{$\cdot$}}1 {±}{{$\pm$}}1 {–}{{--}}1 {—}{{---}}1 {δ}{{$\delta$}}1 {θ}{{$\theta$}}1 {ω}{{$\omega$}}1}
+\pagestyle{plain}
+\begin{document}
+{\color{navy}\large\bfseries\texttt{\detokenize\expandafter{\script}}}\par
+{\color{navy}\rule{\linewidth}{0.6pt}}
+\lstinputlisting{\script}
+\end{document}

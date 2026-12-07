@@ -1,0 +1,64 @@
+{
+  "name": "Course identity template",
+  "background": "#F7F5F0",
+  "identity": {
+    "ink": "#1F2A44",
+    "ink_light": "#E7E9EF",
+    "grey": "#6B7280",
+    "rule": "#D9D6CE"
+  },
+  "code": {
+    "plant": {
+      "line": "#0072B2",
+      "text": "#0072B2",
+      "style": "-",
+      "marker": "o"
+    },
+    "controller": {
+      "line": "#D55E00",
+      "text": "#B95200",
+      "style": "--",
+      "marker": "s"
+    },
+    "reference": {
+      "line": "#BD8300",
+      "text": "#946700",
+      "style": "-.",
+      "marker": "^"
+    },
+    "disturbance": {
+      "line": "#C972A2",
+      "text": "#B84685",
+      "style": ":",
+      "marker": "d"
+    },
+    "spare": {
+      "line": "#009E73",
+      "text": "#007F5D",
+      "style": "-",
+      "marker": "v"
+    }
+  },
+  "type": {
+    "family": "Calibri / Carlito",
+    "headline_pt": 28,
+    "body_pt": "18-24",
+    "ref_pt": 12
+  },
+  "rules": [
+    "Code colors mean the same quantity on slides, board markers, notes and MATLAB; never use them for decoration.",
+    "Identity (frames, dividers, section tags, headlines) uses ink only.",
+    "Text in a code color uses its 'text' shade (>= 4.5:1 on the background); lines use 'line' (>= 3:1).",
+    "Every code color travels with its line style and marker; label on the figure, no legend boxes.",
+    "Everything not in the headline's story is grey.",
+    "Section colors mark where you are (divider, chip, headline, bars, map tile); never use them inside figures."
+  ],
+  "sections": {
+    "_doc": "one dark, saturated hue per section (dividers, chip, headline, bars, map tile); outside the code hues; ink for slides outside sections",
+    "none": "#1F2A44",
+    "s1": "#0D5266",
+    "s2": "#3B33A6",
+    "s3": "#6B2577",
+    "s4": "#8A1C3C"
+  }
+}

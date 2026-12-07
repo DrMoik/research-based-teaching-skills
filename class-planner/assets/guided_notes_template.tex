@@ -1,0 +1,87 @@
+% Guided notes template (class-planner skill). One source -> student copy + answer key.
+% Student copy:  pdflatex Notes.tex
+% Answer key:    pdflatex -jobname=Notes_KEY "\def\iskey{}\input{Notes.tex}"
+% Figures come from the session's script (MATLAB/Python) exported to ./figs.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{keyred}{HTML}{C00000}
+\definecolor{headfill}{HTML}{DCE6F0}
+\definecolor{actfill}{HTML}{FFF4D6}
+
+\newif\ifkey
+\ifdefined\iskey \keytrue \fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\titleformat{\section}{\color{navy}\large\bfseries}{}{0pt}{}[{\color{navy}\titlerule}]
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+% \ans[width]{answer}: blank line for students, red answer in the key
+\newcommand{\ans}[2][3cm]{\ifkey\textcolor{keyred}{\bfseries #2}\else\rule[-1pt]{#1}{0.4pt}\fi}
+% answer inside a table cell
+\newcommand{\cellans}[1]{\ifkey\textcolor{keyred}{\bfseries #1}\fi}
+% writing box of a given height; answer shown only in the key
+\newcommand{\answerbox}[2]{%
+  \begin{tcolorbox}[height=#1,colback=white,colframe=black!60,boxrule=0.5pt,arc=0pt,
+                    left=4pt,right=4pt,top=3pt,bottom=3pt]
+  \ifkey\color{keyred}\bfseries #2\fi
+  \end{tcolorbox}}
+% activity box: \begin{activity}{format}{minutes} ... \end{activity}
+\newenvironment{activity}[2]{%
+  \begin{tcolorbox}[colback=actfill,colframe=navy!70,boxrule=0.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+                    fonttitle=\bfseries\small,coltitle=navy,colbacktitle=actfill,
+                    title={Activity · #1 · #2},breakable]}{\end{tcolorbox}}
+% instructor note, key only
+\newcommand{\instructor}[1]{\ifkey\par{\color{keyred}\small\itshape Instructor: #1}\par\fi}
+
+\begin{document}
+
+{\color{navy}\LARGE\bfseries Week N — Session title}\\[2pt]
+{\ifkey\color{keyred}\else\color{gray}\fi Guided notes · Course code · LO x.y\ifkey\ \ --- ANSWER KEY\fi}
+
+\medskip
+Name: \rule{7cm}{0.4pt}\qquad Team: \rule{2.5cm}{0.4pt}
+
+\begin{tcolorbox}[colback=headfill!40,colframe=navy,boxrule=0.5pt,arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt]
+\small
+\textbf{LO x.y:} given \dots, \dots. By the end of today you can:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=1pt]
+  \item \dots\ (§1)
+\end{enumerate}
+\textbf{Agenda:} 0:00 \dots\ (opening question) · 0:10 §1 · \dots\ · Exit ticket.\\
+{\itshape\color{gray} Reference: \dots\quad Script: \texttt{Session\_Demo.m}}
+\end{tcolorbox}
+
+% Opening hook: never title it "Hook". Use the intriguing question or case itself.
+\section{\dots\ (an intriguing question, e.g. ``Why did the bridge sway?'')}
+\begin{activity}{individual, then pairs}{5 min}
+Predict before computing: \ans[4cm]{answer}
+\end{activity}
+
+\section{1 · First idea}
+Text with a gap: \ans[3cm]{answer}.
+\instructor{common error and what to ask.}
+
+\section{Exit ticket}
+\begin{enumerate}[leftmargin=*]
+  \item Main idea in one sentence. \answerbox{1.5cm}{model answer}
+  \item What was least clear today? \answerbox{1.5cm}{}
+\end{enumerate}
+
+\end{document}
